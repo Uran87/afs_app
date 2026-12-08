@@ -5,6 +5,7 @@ import { useAuth } from '../auth'
 import { MapDraw } from '../components/MapDraw'
 import { formatRegistryNumber } from '../utils/formatRegistryNumber'
 import type {
+  Aircraft,
   ApplicationDetail,
   CreateApplicationPayload,
   GeoJSONGeometry,
@@ -19,7 +20,9 @@ export function EditApplicationPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [purpose, setPurpose] = useState('')
-  const [aircraftType, setAircraftType] = useState('БПЛА')
+  const [aircraft, setAircraft] = useState<Aircraft[]>([])
+  const [aircraftId, setAircraftId] = useState<number | ''>('')
+  const [aircraftType, setAircraftType] = useState('')
   const [aircraftReg, setAircraftReg] = useState('')
   const [validFrom, setValidFrom] = useState('')
   const [validTo, setValidTo] = useState('')
@@ -39,8 +42,9 @@ export function EditApplicationPage() {
     Promise.all([
       api.applications.get(Number(id)),
       api.operators.list().catch(() => [] as Operator[]),
+      api.aircraft.list().catch(() => [] as Aircraft[]),
     ])
-      .then(([application, operatorList]) => {
+      .then(([application, operatorList, aircraftList]) => {
         if (!mounted) return
         if (
           application.applicant !== user?.id ||
@@ -53,6 +57,13 @@ export function EditApplicationPage() {
         setPurpose(application.purpose)
         setAircraftType(application.aircraft_type)
         setAircraftReg(application.aircraft_reg_number)
+        const currentAircraft = aircraftList.find(
+          (item) =>
+            item.aircraft_type === application.aircraft_type &&
+            item.registration_number === application.aircraft_reg_number,
+        )
+        setAircraftId(currentAircraft?.id ?? '')
+        setAircraft(aircraftList)
         setValidFrom(application.valid_from)
         setValidTo(application.valid_to)
         setGeometry(application.area_geojson)
@@ -84,6 +95,16 @@ export function EditApplicationPage() {
   const handleGeometry = (next: GeoJSONGeometry | null, nextArea: number) => {
     setGeometry(next)
     setAreaHa(nextArea)
+  }
+
+  const handleAircraftChange = (value: string) => {
+    const nextId = value ? Number(value) : ''
+    setAircraftId(nextId)
+    const selected = aircraft.find((item) => item.id === nextId)
+    if (selected) {
+      setAircraftType(selected.aircraft_type)
+      setAircraftReg(selected.registration_number)
+    }
   }
 
   const save = async (submit: boolean) => {
@@ -191,20 +212,35 @@ export function EditApplicationPage() {
                 required
               />
             </label>
+            <label className="field">
+              <span>БЛА / воздушное судно</span>
+              <select
+                value={aircraftId}
+                onChange={(event) => handleAircraftChange(event.target.value)}
+              >
+                <option value="">— выберите БЛА из авиапарка —</option>
+                {aircraft.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.aircraft_type} · {item.registration_number}
+                  </option>
+                ))}
+              </select>
+            </label>
             <div className="grid-2">
               <label className="field">
                 <span>Тип ВС / БПЛА</span>
                 <input
                   value={aircraftType}
-                  onChange={(event) => setAircraftType(event.target.value)}
+                  readOnly
+                  className="input-readonly"
                 />
               </label>
               <label className="field">
                 <span>Регистрационный номер</span>
                 <input
                   value={aircraftReg}
-                  onChange={(event) => setAircraftReg(event.target.value)}
-                  placeholder="EW-…"
+                  readOnly
+                  className="input-readonly"
                 />
               </label>
             </div>

@@ -5,6 +5,7 @@ import { useAuth } from '../auth'
 import { MapDraw } from '../components/MapDraw'
 import { parseAreaFiles } from '../utils/parseAreaFile'
 import type {
+  Aircraft,
   CreateApplicationPayload,
   GeoJSONGeometry,
   Operator,
@@ -14,7 +15,10 @@ export function NewApplicationPage() {
   const navigate = useNavigate()
   const { user } = useAuth()
   const [purpose, setPurpose] = useState('')
-  const [aircraftType, setAircraftType] = useState('БПЛА')
+  const [aircraft, setAircraft] = useState<Aircraft[]>([])
+  const [aircraftLoading, setAircraftLoading] = useState(true)
+  const [aircraftId, setAircraftId] = useState<number | ''>('')
+  const [aircraftType, setAircraftType] = useState('')
   const [aircraftReg, setAircraftReg] = useState('')
   const [validFrom, setValidFrom] = useState('')
   const [validTo, setValidTo] = useState('')
@@ -35,11 +39,16 @@ export function NewApplicationPage() {
 
   useEffect(() => {
     let mounted = true
-    api.operators
-      .list()
-      .then((data) => mounted && setOperators(data))
-      .catch(() => undefined)
-      .finally(() => mounted && setOperatorsLoading(false))
+    Promise.all([
+      api.operators.list().catch(() => [] as Operator[]),
+      api.aircraft.list().catch(() => [] as Aircraft[]),
+    ]).then(([operatorList, aircraftList]) => {
+      if (!mounted) return
+      setOperators(operatorList)
+      setAircraft(aircraftList)
+      setOperatorsLoading(false)
+      setAircraftLoading(false)
+    })
     return () => {
       mounted = false
     }
@@ -52,6 +61,14 @@ export function NewApplicationPage() {
   const handleGeometry = (next: GeoJSONGeometry | null, nextArea: number) => {
     setGeometry(next)
     setAreaHa(nextArea)
+  }
+
+  const handleAircraftChange = (value: string) => {
+    const nextId = value ? Number(value) : ''
+    setAircraftId(nextId)
+    const selected = aircraft.find((item) => item.id === nextId)
+    setAircraftType(selected?.aircraft_type || '')
+    setAircraftReg(selected?.registration_number || '')
   }
 
   const openAreaUpload = () => {
@@ -86,6 +103,10 @@ export function NewApplicationPage() {
     }
     if (!user?.email || !user?.phone) {
       setError('Укажите актуальные e-mail и номер телефона в личном кабинете.')
+      return
+    }
+    if (!aircraftId) {
+      setError('Выберите БЛА из авиапарка.')
       return
     }
     if (operatorMode === 'employee' && !operatorId) {
@@ -135,6 +156,13 @@ export function NewApplicationPage() {
         </div>
       )}
 
+      {!aircraftLoading && aircraft.length === 0 && (
+        <div className="alert alert-warn">
+          В авиапарке нет БЛА. Добавьте воздушное судно в личном кабинете.{' '}
+          <Link to="/profile#aircraft">Перейти в авиапарк</Link>.
+        </div>
+      )}
+
       {error && <div className="alert alert-error">{error}</div>}
 
       <section className="panel application-overview">
@@ -157,23 +185,42 @@ export function NewApplicationPage() {
                 required
               />
             </label>
-            <div className="grid-2">
-              <label className="field">
-                <span>Тип ВС / БПЛА</span>
-                <input
-                  value={aircraftType}
-                  onChange={(event) => setAircraftType(event.target.value)}
-                />
-              </label>
-              <label className="field">
-                <span>Регистрационный номер</span>
-                <input
-                  value={aircraftReg}
-                  onChange={(event) => setAircraftReg(event.target.value)}
-                  placeholder="EW-…"
-                />
-              </label>
-            </div>
+            <label className="field">
+              <span>БЛА / воздушное судно</span>
+              <select
+                value={aircraftId}
+                onChange={(event) => handleAircraftChange(event.target.value)}
+                disabled={aircraftLoading || aircraft.length === 0}
+                required
+              >
+                <option value="">— выберите БЛА из авиапарка —</option>
+                {aircraft.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.aircraft_type} · {item.registration_number}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {aircraftId !== '' && (
+              <div className="grid-2">
+                <label className="field">
+                  <span>Тип ВС / БПЛА</span>
+                  <input
+                    value={aircraftType}
+                    readOnly
+                    className="input-readonly"
+                  />
+                </label>
+                <label className="field">
+                  <span>Регистрационный номер</span>
+                  <input
+                    value={aircraftReg}
+                    readOnly
+                    className="input-readonly"
+                  />
+                </label>
+              </div>
+            )}
             <div className="grid-2">
               <label className="field">
                 <span>Дата начала</span>

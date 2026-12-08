@@ -33,9 +33,10 @@ export function ProfilePage() {
   }, [user])
 
   useEffect(() => {
-    if (window.location.hash !== '#operators') return
+    const target = window.location.hash.replace('#', '')
+    if (!target) return
     document
-      .getElementById('operators')
+      .getElementById(target)
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [user])
 
