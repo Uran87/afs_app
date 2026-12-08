@@ -1373,8 +1373,8 @@ textarea {
 
 .base-map-tile {
   position: relative;
-  width: 39px;
-  height: 27px;
+  width: 47px;
+  height: 32px;
   padding: 0;
   border: 1px solid transparent;
   border-radius: 5px;
@@ -1416,14 +1416,14 @@ textarea {
   top: auto;
   left: auto;
   right: 10px;
-  bottom: 52px;
+  bottom: 58px;
 }
 
 .map-wrap .ol-rotate {
   top: auto;
   left: auto;
   right: 10px;
-  bottom: 108px;
+  bottom: 114px;
 }
 
 .area-pill {

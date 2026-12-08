@@ -116,16 +116,16 @@
       <text x="1314" y="207" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Новая заявка</text>
     </g>
     <g id="map-zoom-controls">
-      <rect x="1370" y="574" width="32" height="32" rx="6" fill="#ffffff" stroke="#d2dae5" stroke-width="1.5"/>
-      <text x="1386" y="596" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#344054" text-anchor="middle">+</text>
-      <rect x="1370" y="608" width="32" height="32" rx="6" fill="#ffffff" stroke="#d2dae5" stroke-width="1.5"/>
-      <text x="1386" y="630" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#344054" text-anchor="middle">−</text>
+      <rect x="1370" y="566" width="32" height="32" rx="6" fill="#ffffff" stroke="#d2dae5" stroke-width="1.5"/>
+      <text x="1386" y="588" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#344054" text-anchor="middle">+</text>
+      <rect x="1370" y="600" width="32" height="32" rx="6" fill="#ffffff" stroke="#d2dae5" stroke-width="1.5"/>
+      <text x="1386" y="622" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#344054" text-anchor="middle">−</text>
     </g>
     <g id="base-map-switcher">
-      <rect x="1273" y="645" width="129" height="35" rx="8" fill="#ffffff" fill-opacity="0.94" stroke="#d2dae5" stroke-width="1"/>
-      <rect x="1276" y="649" width="39" height="27" rx="5" fill="#dfe9d8" stroke="#1f5eff" stroke-width="1"/>
-      <rect x="1318" y="649" width="39" height="27" rx="5" fill="#e7e2d2"/>
-      <rect x="1360" y="649" width="39" height="27" rx="5" fill="#cfdde8"/>
+      <rect x="1247" y="640" width="155" height="40" rx="8" fill="#ffffff" fill-opacity="0.94" stroke="#d2dae5" stroke-width="1"/>
+      <rect x="1250" y="644" width="47" height="32" rx="5" fill="#dfe9d8" stroke="#1f5eff" stroke-width="1"/>
+      <rect x="1299" y="644" width="47" height="32" rx="5" fill="#e7e2d2"/>
+      <rect x="1348" y="644" width="47" height="32" rx="5" fill="#cfdde8"/>
     </g>
   </g>
 
