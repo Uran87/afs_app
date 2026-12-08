@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, ApiError } from '../api'
 import { useAuth } from '../auth'
+import { AircraftManager } from '../components/AircraftManager'
 import { OperatorManager } from '../components/OperatorManager'
 
 function errorText(error: unknown, fallback: string) {
@@ -248,12 +249,21 @@ export function ProfilePage() {
           </div>
 
           {user.role === 'applicant' && (
-            <div className="profile-section" id="operators">
-              <div className="profile-section-head">
-                <h3>Операторы БЛА</h3>
+            <>
+              <div className="profile-section" id="operators">
+                <div className="profile-section-head">
+                  <h3>Операторы БЛА</h3>
+                </div>
+                <OperatorManager />
               </div>
-              <OperatorManager />
-            </div>
+
+              <div className="profile-section" id="aircraft">
+                <div className="profile-section-head">
+                  <h3>БЛА — Авиапарк</h3>
+                </div>
+                <AircraftManager />
+              </div>
+            </>
           )}
       </section>
 

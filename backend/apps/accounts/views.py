@@ -13,7 +13,7 @@ from rest_framework.views import APIView
 
 from apps.common.audit import log_event
 
-from .models import Operator, Organization, User
+from .models import Aircraft, Operator, Organization, User
 from .permissions import IsAdminRole
 from .serializers import (
     AdminOrganizationSerializer,
@@ -21,6 +21,7 @@ from .serializers import (
     AdminUserCreateSerializer,
     AdminUserSerializer,
     AdminUserUpdateSerializer,
+    AircraftSerializer,
     ChangePasswordSerializer,
     LoginSerializer,
     OperatorSerializer,
@@ -402,6 +403,135 @@ class OperatorDetailView(APIView):
             "operator.deleted",
             entity_type="operator",
             entity_id=operator_id,
+        )
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+def _can_manage_aircraft(user) -> bool:
+    return user.role in {User.Role.APPLICANT, User.Role.ADMIN} or user.is_superuser
+
+
+class AircraftListCreateView(APIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = AircraftSerializer
+
+    @extend_schema(responses={200: AircraftSerializer(many=True)})
+    def get(self, request):
+        if not _can_manage_aircraft(request.user):
+            return Response(
+                {"detail": "Авиапарк доступен заявителю и администратору."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        queryset = Aircraft.objects.select_related("organization")
+        if request.user.role == User.Role.ADMIN or request.user.is_superuser:
+            organization_id = request.query_params.get("organization")
+            if organization_id:
+                queryset = queryset.filter(organization_id=organization_id)
+        else:
+            if not request.user.organization_id:
+                return Response(
+                    {"detail": "У пользователя не указана организация."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            queryset = queryset.filter(organization_id=request.user.organization_id)
+        return Response(AircraftSerializer(queryset, many=True).data)
+
+    @extend_schema(request=AircraftSerializer, responses={201: AircraftSerializer})
+    def post(self, request):
+        if not _can_manage_aircraft(request.user):
+            return Response(
+                {"detail": "Добавлять БЛА может заявитель или администратор."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        serializer = AircraftSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        organization = serializer.validated_data.get("organization")
+        if request.user.role == User.Role.ADMIN or request.user.is_superuser:
+            if not organization:
+                return Response(
+                    {"organization": ["Укажите организацию."]},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+        else:
+            if not request.user.organization_id:
+                return Response(
+                    {"detail": "У пользователя не указана организация."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            organization = request.user.organization
+        aircraft = serializer.save(organization=organization)
+        log_event(
+            request,
+            "aircraft.created",
+            entity_type="aircraft",
+            entity_id=aircraft.pk,
+        )
+        return Response(
+            AircraftSerializer(aircraft).data,
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class AircraftDetailView(APIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = AircraftSerializer
+
+    def get_object(self, request, pk: int) -> Aircraft:
+        if not _can_manage_aircraft(request.user):
+            return None
+        queryset = Aircraft.objects.select_related("organization")
+        if request.user.role != User.Role.ADMIN and not request.user.is_superuser:
+            queryset = queryset.filter(organization_id=request.user.organization_id)
+        return get_object_or_404(queryset, pk=pk)
+
+    @extend_schema(responses={200: AircraftSerializer})
+    def get(self, request, pk: int):
+        aircraft = self.get_object(request, pk)
+        if aircraft is None:
+            return Response(
+                {"detail": "Нет доступа."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        return Response(AircraftSerializer(aircraft).data)
+
+    @extend_schema(request=AircraftSerializer, responses={200: AircraftSerializer})
+    def patch(self, request, pk: int):
+        aircraft = self.get_object(request, pk)
+        if aircraft is None:
+            return Response(
+                {"detail": "Нет доступа."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        serializer = AircraftSerializer(aircraft, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        if request.user.role != User.Role.ADMIN and not request.user.is_superuser:
+            serializer.validated_data.pop("organization", None)
+            serializer.save(organization=request.user.organization)
+        else:
+            serializer.save()
+        log_event(
+            request,
+            "aircraft.updated",
+            entity_type="aircraft",
+            entity_id=aircraft.pk,
+        )
+        return Response(AircraftSerializer(aircraft).data)
+
+    @extend_schema(responses={204: None})
+    def delete(self, request, pk: int):
+        aircraft = self.get_object(request, pk)
+        if aircraft is None:
+            return Response(
+                {"detail": "Нет доступа."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        aircraft_id = aircraft.pk
+        aircraft.delete()
+        log_event(
+            request,
+            "aircraft.deleted",
+            entity_type="aircraft",
+            entity_id=aircraft_id,
         )
         return Response(status=status.HTTP_204_NO_CONTENT)
 

@@ -4,7 +4,7 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from .models import Operator, Organization, User
+from .models import Aircraft, Operator, Organization, User
 
 
 class ProfileTests(APITestCase):
@@ -418,4 +418,70 @@ class AdminOrganizationTests(APITestCase):
     def test_organization_admin_is_admin_only(self):
         self.login("org_applicant", "applicant123")
         response = self.client.get("/api/admin/organizations/")
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
+
+class AircraftManagementTests(APITestCase):
+    def setUp(self):
+        self.org = Organization.objects.create(name="ООО Авиапарк", unp="555000111")
+        self.other_org = Organization.objects.create(name="Чужая", unp="555000222")
+        self.applicant = User.objects.create_user(
+            username="aircraft_applicant",
+            password="applicant123",
+            role=User.Role.APPLICANT,
+            organization=self.org,
+        )
+        self.officer = User.objects.create_user(
+            username="aircraft_officer",
+            password="officer123",
+            role=User.Role.OFFICER,
+            organization=self.org,
+        )
+        self.foreign_aircraft = Aircraft.objects.create(
+            organization=self.other_org,
+            aircraft_type="Чужой БПЛА",
+            registration_number="EW-000",
+        )
+
+    def login(self, username, password):
+        response = self.client.post(
+            "/api/auth/login/",
+            {"username": username, "password": password},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.content)
+
+    def test_applicant_creates_and_lists_own_aircraft(self):
+        self.login("aircraft_applicant", "applicant123")
+        response = self.client.post(
+            "/api/aircraft/",
+            {
+                "aircraft_type": "DJI Matrice 300",
+                "registration_number": "EW-123",
+                "serial_number": "SN-001",
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.content)
+        aircraft = Aircraft.objects.get(pk=response.data["id"])
+        self.assertEqual(aircraft.organization_id, self.org.pk)
+
+        response = self.client.get("/api/aircraft/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.content)
+        numbers = {row["registration_number"] for row in response.data}
+        self.assertIn("EW-123", numbers)
+        self.assertNotIn("EW-000", numbers)
+
+    def test_applicant_cannot_edit_foreign_aircraft(self):
+        self.login("aircraft_applicant", "applicant123")
+        response = self.client.patch(
+            f"/api/aircraft/{self.foreign_aircraft.pk}/",
+            {"aircraft_type": "Изменён"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_non_applicant_cannot_manage_aircraft(self):
+        self.login("aircraft_officer", "officer123")
+        response = self.client.get("/api/aircraft/")
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)

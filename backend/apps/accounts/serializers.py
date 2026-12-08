@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Operator, Organization, User
+from .models import Aircraft, Operator, Organization, User
 
 
 class OrganizationSerializer(serializers.ModelSerializer):
@@ -44,6 +44,27 @@ class UserSerializer(serializers.ModelSerializer):
             "is_operator",
             "must_change_password",
         ]
+
+
+class AircraftSerializer(serializers.ModelSerializer):
+    organization = serializers.PrimaryKeyRelatedField(
+        queryset=Organization.objects.all(),
+        required=False,
+    )
+    organization_name = serializers.CharField(source="organization.name", read_only=True)
+
+    class Meta:
+        model = Aircraft
+        fields = [
+            "id",
+            "organization",
+            "organization_name",
+            "aircraft_type",
+            "registration_number",
+            "serial_number",
+            "created_at",
+        ]
+        read_only_fields = ["id", "organization_name", "created_at"]
 
 
 class OperatorSerializer(serializers.ModelSerializer):

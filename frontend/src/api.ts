@@ -1,5 +1,6 @@
 import type {
   AdminOrganization,
+  Aircraft,
   ApplicationDetail,
   AuditEventItem,
   ApplicationOrdering,
@@ -222,6 +223,32 @@ export const api = {
       }),
     remove: (id: number) =>
       request<void>(`/operators/${id}/`, { method: 'DELETE' }),
+  },
+  aircraft: {
+    list: () => request<Aircraft[]>('/aircraft/'),
+    create: (payload: {
+      aircraft_type: string
+      registration_number: string
+      serial_number: string
+    }) =>
+      request<Aircraft>('/aircraft/', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+    update: (
+      id: number,
+      payload: {
+        aircraft_type: string
+        registration_number: string
+        serial_number: string
+      },
+    ) =>
+      request<Aircraft>(`/aircraft/${id}/`, {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+      }),
+    remove: (id: number) =>
+      request<void>(`/aircraft/${id}/`, { method: 'DELETE' }),
   },
   adminUsers: {
     list: (

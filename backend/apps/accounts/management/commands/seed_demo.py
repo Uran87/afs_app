@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 
-from apps.accounts.models import Operator, Organization, User
+from apps.accounts.models import Aircraft, Operator, Organization, User
 
 
 DEMO_USERS = [
@@ -72,6 +72,22 @@ DEMO_OPERATORS = [
 ]
 
 
+DEMO_AIRCRAFT = [
+    {
+        "organization": "ООО «Демо-Аэро»",
+        "aircraft_type": "DJI Matrice 300 RTK",
+        "registration_number": "EW-100",
+        "serial_number": "M300-0001",
+    },
+    {
+        "organization": "ООО «Демо-Аэро»",
+        "aircraft_type": "БПЛА самолётного типа",
+        "registration_number": "EW-200",
+        "serial_number": "FW-0002",
+    },
+]
+
+
 class Command(BaseCommand):
     help = "Создаёт демонстрационные организации и пользователей."
 
@@ -130,5 +146,23 @@ class Command(BaseCommand):
                 self.stdout.write(
                     self.style.SUCCESS(
                         f"создан оператор: {operator.full_name} ({organization.name})"
+                    )
+                )
+
+        for item in DEMO_AIRCRAFT:
+            organization = organizations[item["organization"]]
+            aircraft, created = Aircraft.objects.get_or_create(
+                organization=organization,
+                registration_number=item["registration_number"],
+                defaults={
+                    "aircraft_type": item["aircraft_type"],
+                    "serial_number": item["serial_number"],
+                },
+            )
+            if created:
+                self.stdout.write(
+                    self.style.SUCCESS(
+                        f"создан БЛА: {aircraft.aircraft_type} "
+                        f"({aircraft.registration_number})"
                     )
                 )

@@ -99,6 +99,27 @@ class User(AbstractUser):
         )
 
 
+class Aircraft(models.Model):
+    organization = models.ForeignKey(
+        Organization,
+        verbose_name="Организация",
+        on_delete=models.CASCADE,
+        related_name="aircraft",
+    )
+    aircraft_type = models.CharField("Тип ВС / БПЛА", max_length=255)
+    registration_number = models.CharField("Регистрационный номер", max_length=100)
+    serial_number = models.CharField("Серийный номер", max_length=100, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "БЛА (авиапарк)"
+        verbose_name_plural = "БЛА (авиапарк)"
+        ordering = ["aircraft_type", "registration_number"]
+
+    def __str__(self) -> str:
+        return f"{self.aircraft_type} · {self.registration_number}"
+
+
 class Operator(models.Model):
     organization = models.ForeignKey(
         Organization,

@@ -33,6 +33,16 @@ export interface Operator {
   created_at: string
 }
 
+export interface Aircraft {
+  id: number
+  organization: number
+  organization_name: string
+  aircraft_type: string
+  registration_number: string
+  serial_number: string
+  created_at: string
+}
+
 export interface AdminOrganization {
   id: number
   name: string
