@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1024" viewBox="0 0 1440 1024">
+  <title>Журнал заявлений — режим карты</title>
+  <desc>Редактируемый макет полноэкранного режима карты для импорта в Figma</desc>
+
+  <g id="page-background">
+    <rect width="1440" height="1024" fill="#ffffff"/>
+  </g>
+
+  <g id="topbar">
+    <rect x="0" y="0" width="1440" height="67" fill="#ffffff"/>
+    <rect x="0" y="65" width="1440" height="2" fill="#d2dae5"/>
+    <g id="brand">
+      <circle cx="49" cy="33" r="21" fill="#2f5a7a"/>
+      <text x="49" y="37" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">АФС</text>
+      <text x="82" y="30" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#17202a">Аэрофотосъёмка ГШ ВС</text>
+      <text x="82" y="47" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#667085">электронный реестр и контроль материалов</text>
+    </g>
+    <g id="navigation">
+      <rect x="356" y="18" width="98" height="32" rx="8" fill="#eef3ff"/>
+      <text x="405" y="39" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#244a66" text-anchor="middle">Заявки</text>
+      <text x="482" y="39" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#344054">Отчёты</text>
+      <text x="556" y="39" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#344054">Пользователи</text>
+      <text x="670" y="39" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#344054">Организации</text>
+      <text x="782" y="39" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#344054">Аудит</text>
+      <text x="848" y="39" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#344054">Личный кабинет</text>
+    </g>
+    <g id="user-area">
+      <circle cx="1138" cy="33" r="17" fill="#f8fafc" stroke="#d2dae5" stroke-width="2"/>
+      <path d="M1133 38h10l-2-4v-3a3 3 0 0 0-6 0v3z" fill="#667085"/>
+      <text x="1166" y="30" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#17202a">Иванов Иван Иванович</text>
+      <text x="1166" y="46" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#667085">Заявитель</text>
+      <rect x="1328" y="17" width="84" height="34" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+      <text x="1370" y="39" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054" text-anchor="middle">Выйти</text>
+    </g>
+  </g>
+
+  <g id="page-head">
+    <text x="28" y="122" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#17202a">Мои заявки</text>
+    <text x="28" y="147" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#667085">Заявки на проведение аэрофотосъёмки и статусы их рассмотрения.</text>
+
+    <g id="button-table-mode">
+      <rect x="976" y="101" width="252" height="42" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+      <path d="M994 111l-8 3v18l8-3 8 3 8-3v-18l-8 3z" fill="none" stroke="#344054" stroke-width="1.8"/>
+      <text x="1104" y="127" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#344054" text-anchor="middle">Вернуться в режим таблицы</text>
+    </g>
+    <g id="button-new-application">
+      <rect x="1240" y="101" width="172" height="42" rx="9" fill="#2f5a7a"/>
+      <text x="1326" y="127" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Новая заявка</text>
+    </g>
+  </g>
+
+  <g id="filters-column">
+    <text x="28" y="201" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#17202a">Фильтры</text>
+    <text x="262" y="201" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#667085" text-anchor="end">Найдено: 5</text>
+    <rect x="278" y="170" width="2" height="812" fill="#d2dae5"/>
+
+    <text x="28" y="237" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054">Статус</text>
+    <rect x="28" y="247" width="220" height="40" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="42" y="272" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#17202a">Все статусы</text>
+    <path d="M224 263l6 6 6-6" fill="none" stroke="#667085" stroke-width="1.8"/>
+
+    <text x="28" y="317" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054">Дата с</text>
+    <rect x="28" y="327" width="106" height="40" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="42" y="352" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#667085">дд.мм.гггг</text>
+
+    <text x="142" y="317" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054">Дата по</text>
+    <rect x="142" y="327" width="106" height="40" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="156" y="352" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#667085">дд.мм.гггг</text>
+
+    <text x="28" y="397" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054">Площадь от, га</text>
+    <rect x="28" y="407" width="106" height="40" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="42" y="432" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#667085">0</text>
+
+    <text x="142" y="397" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054">Площадь до, га</text>
+    <rect x="142" y="407" width="106" height="40" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="156" y="432" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#667085">10000</text>
+
+    <rect x="28" y="468" width="18" height="18" rx="4" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="56" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#344054">Только просроченные</text>
+
+    <rect x="28" y="500" width="18" height="18" rx="4" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="56" y="514" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#344054">Только требующие действия</text>
+
+    <text x="28" y="550" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#667085">Нарисуйте область на карте,</text>
+    <text x="28" y="568" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#667085">чтобы отфильтровать заявки</text>
+    <text x="28" y="586" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#667085">по территории.</text>
+
+    <rect x="28" y="612" width="142" height="34" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="99" y="634" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054" text-anchor="middle">Сбросить фильтры</text>
+  </g>
+
+  <g id="map-area">
+    <rect x="294" y="170" width="1118" height="520" rx="14" fill="#eef2e8" stroke="#d2dae5" stroke-width="2"/>
+    <g id="map-roads">
+      <path d="M294 430c160-60 300 40 470 0s300 20 648-60" fill="none" stroke="#e5dcc6" stroke-width="12"/>
+      <path d="M520 170c40 160 120 200 160 520" fill="none" stroke="#e5dcc6" stroke-width="9"/>
+      <path d="M860 170c-40 130-10 240 40 520" fill="none" stroke="#e5dcc6" stroke-width="7"/>
+      <path d="M1120 170c-20 180 80 260 140 520" fill="none" stroke="#e5dcc6" stroke-width="8"/>
+    </g>
+    <g id="map-water">
+      <path d="M294 610c90-30 160 20 240 0s150 10 220-10v90H294z" fill="#d7e8f2"/>
+      <path d="M1180 170c-20 80 40 120 30 200s40 120 20 180h182V170z" fill="#d7e8f2"/>
+    </g>
+    <g id="application-polygons">
+      <path d="M420 300l130-30 75 90-45 100-140-10-60-80z" fill="#2f5a7a" fill-opacity="0.18" stroke="#2f5a7a" stroke-width="2"/>
+      <path d="M700 380l120 20 45 105-95 55-110-45 10-80z" fill="#2f5a7a" fill-opacity="0.18" stroke="#2f5a7a" stroke-width="2"/>
+      <path d="M960 250l120-20 80 70-35 95-130 15-60-75z" fill="#f59e0b" fill-opacity="0.45" stroke="#d97706" stroke-width="3"/>
+      <path d="M1060 460l90-30 70 60-30 90-95 10-55-65z" fill="#2f5a7a" fill-opacity="0.18" stroke="#2f5a7a" stroke-width="2"/>
+    </g>
+    <g id="map-labels">
+      <text x="470" y="285" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#2f5a7a">2026/0008</text>
+      <text x="735" y="420" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#2f5a7a">2026/0007</text>
+      <text x="1000" y="285" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#b45309">2026/0006</text>
+      <text x="1090" y="510" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#2f5a7a">2026/0005</text>
+    </g>
+    <g id="button-select-area">
+      <rect x="1240" y="184" width="156" height="34" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+      <text x="1318" y="206" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054" text-anchor="middle">Выбрать область</text>
+    </g>
+    <g id="map-zoom-controls">
+      <rect x="1366" y="470" width="32" height="32" rx="6" fill="#ffffff" stroke="#d2dae5" stroke-width="1.5"/>
+      <text x="1382" y="492" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#344054" text-anchor="middle">+</text>
+      <rect x="1366" y="504" width="32" height="32" rx="6" fill="#ffffff" stroke="#d2dae5" stroke-width="1.5"/>
+      <text x="1382" y="526" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#344054" text-anchor="middle">−</text>
+    </g>
+  </g>
+
+  <g id="map-table">
+    <rect x="294" y="706" width="1118" height="284" rx="14" fill="#ffffff" stroke="#d2dae5" stroke-width="2"/>
+    <rect x="296" y="708" width="1114" height="46" rx="12" fill="#f8fafc"/>
+    <rect x="294" y="752" width="1118" height="2" fill="#d2dae5"/>
+    <g id="map-table-header" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#667085">
+      <text x="314" y="737">Номер</text>
+      <text x="430" y="737">Заявитель ↕</text>
+      <text x="650" y="737">Период</text>
+      <text x="830" y="737">Дата заявки ▼</text>
+      <text x="960" y="737">Площадь</text>
+      <text x="1080" y="737">Статус ↕</text>
+    </g>
+    <g id="map-table-row-1">
+      <text x="314" y="784" font-family="Consolas, monospace" font-size="13" fill="#17202a">2026/0008</text>
+      <text x="430" y="778" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#17202a">ООО «Демо-Аэро»</text>
+      <text x="430" y="794" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#667085">Оператор: Иванов Иван Иванович</text>
+      <text x="650" y="787" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">23.12.2026 — 24.12.2026</text>
+      <text x="830" y="787" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">07.12.2026</text>
+      <text x="960" y="787" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">1 834,37 га</text>
+      <rect x="1080" y="770" width="170" height="26" rx="13" fill="#fff4e5"/>
+      <text x="1165" y="787" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#b54708" text-anchor="middle">Отправлено на доработку</text>
+      <rect x="294" y="812" width="1118" height="1" fill="#e3e7ee"/>
+    </g>
+    <g id="map-table-row-2">
+      <text x="314" y="844" font-family="Consolas, monospace" font-size="13" fill="#17202a">2026/0007</text>
+      <text x="430" y="838" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#17202a">ООО «Демо-Аэро»</text>
+      <text x="430" y="854" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#667085">Оператор: Сидоренко Олег Петрович</text>
+      <text x="650" y="847" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">10.12.2026 — 24.12.2026</text>
+      <text x="830" y="847" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">01.12.2026</text>
+      <text x="960" y="847" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">4 601 289,85 га</text>
+      <rect x="1080" y="830" width="170" height="26" rx="13" fill="#eef3ff"/>
+      <text x="1165" y="847" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#244a66" text-anchor="middle">Заявка на утверждении</text>
+      <rect x="294" y="872" width="1118" height="1" fill="#e3e7ee"/>
+    </g>
+    <g id="map-table-row-3">
+      <text x="314" y="904" font-family="Consolas, monospace" font-size="13" fill="#17202a">2026/0006</text>
+      <text x="430" y="898" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#17202a">ООО «Демо-Аэро»</text>
+      <text x="430" y="914" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#667085">Оператор: Иванов Иван Иванович</text>
+      <text x="650" y="907" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">01.06.2027 — 10.06.2027</text>
+      <text x="830" y="907" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">01.12.2026</text>
+      <text x="960" y="907" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">120,75 га</text>
+      <rect x="1080" y="890" width="210" height="26" rx="13" fill="#eef3ff"/>
+      <text x="1185" y="907" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#244a66" text-anchor="middle">АФС на контрольном просмотре</text>
+      <rect x="294" y="932" width="1118" height="1" fill="#e3e7ee"/>
+    </g>
+    <g id="map-table-row-4">
+      <text x="314" y="964" font-family="Consolas, monospace" font-size="13" fill="#17202a">2026/0005</text>
+      <text x="430" y="958" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#17202a">ООО «Демо-Аэро»</text>
+      <text x="430" y="974" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#667085">Оператор: Иванов Иван Иванович</text>
+      <text x="650" y="967" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">05.12.2026 — 06.12.2026</text>
+      <text x="830" y="967" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">28.11.2026</text>
+      <text x="960" y="967" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#17202a">72,10 га</text>
+      <rect x="1080" y="950" width="140" height="26" rx="13" fill="#e8f7ee"/>
+      <text x="1150" y="967" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f7b3f" text-anchor="middle">Заявка одобрена</text>
+    </g>
+  </g>
+</svg>

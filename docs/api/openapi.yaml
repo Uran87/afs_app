@@ -1,0 +1,1301 @@
+openapi: 3.0.3
+info:
+  title: АФС-Платформа API
+  version: 0.1.0
+  description: API платформы аэрофотосъёмки
+paths:
+  /api/applications/:
+    get:
+      operationId: applications_list
+      tags:
+      - applications
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApplicationList'
+          description: ''
+    post:
+      operationId: applications_create
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApplicationCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApplicationCreate'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+  /api/applications/{id}/:
+    get:
+      operationId: applications_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+  /api/applications/{id}/approve/:
+    post:
+      operationId: applications_approve_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /api/applications/{id}/materials/:
+    get:
+      operationId: applications_materials_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialBatch'
+          description: ''
+  /api/applications/{id}/materials/submit/:
+    post:
+      operationId: applications_materials_submit_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialBatch'
+          description: ''
+  /api/applications/{id}/materials/uploads/:
+    post:
+      operationId: applications_materials_uploads_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadInit'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UploadInit'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UploadInit'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadInitResponse'
+          description: ''
+  /api/applications/{id}/submit/:
+    post:
+      operationId: applications_submit_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+  /api/auth/change-password/:
+    post:
+      operationId: auth_change_password_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/auth/csrf/:
+    get:
+      operationId: auth_csrf_retrieve
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      responses:
+        '204':
+          description: No response body
+  /api/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/documents/{id}/download/:
+    get:
+      operationId: documents_download_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - documents
+      responses:
+        '200':
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/documents/verify/{token}/:
+    get:
+      operationId: documents_verify_retrieve
+      parameters:
+      - in: path
+        name: token
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - documents
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicDocument'
+          description: ''
+  /api/map/layers/:
+    get:
+      operationId: map_layers_retrieve
+      tags:
+      - map
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/map/tiles/{z}/{x}/{y}.mvt:
+    get:
+      operationId: map_tiles_.mvt_retrieve
+      parameters:
+      - in: path
+        name: x
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: y
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: z
+        schema:
+          type: integer
+        required: true
+      tags:
+      - map
+      responses:
+        '200':
+          content:
+            application/vnd.mapbox-vector-tile:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/materials/files/{id}/download-url/:
+    get:
+      operationId: materials_files_download_url_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - materials
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/materials/uploads/{id}/:
+    delete:
+      operationId: materials_uploads_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - materials
+      responses:
+        '204':
+          description: No response body
+  /api/materials/uploads/{id}/complete/:
+    post:
+      operationId: materials_uploads_complete_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - materials
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompleteUpload'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CompleteUpload'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CompleteUpload'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialBatch'
+          description: ''
+  /api/materials/uploads/{id}/parts/:
+    post:
+      operationId: materials_uploads_parts_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - materials
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartPresign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PartPresign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PartPresign'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/verify/{token}/:
+    get:
+      operationId: verify_retrieve
+      parameters:
+      - in: path
+        name: token
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - verify
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicDocument'
+          description: ''
+components:
+  schemas:
+    ApplicationCreate:
+      type: object
+      properties:
+        purpose:
+          type: string
+          title: Цель АФС
+        aircraft_type:
+          type: string
+          title: Тип воздушного судна / БПЛА
+          maxLength: 255
+        aircraft_reg_number:
+          type: string
+          title: Регистрационный номер
+          maxLength: 100
+        valid_from:
+          type: string
+          format: date
+          title: Дата начала
+        valid_to:
+          type: string
+          format: date
+          title: Дата окончания
+        area_geojson:
+          title: Полигон (GeoJSON)
+        area_ha:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          title: Площадь, га
+        contact_email:
+          type: string
+          format: email
+          title: Email для связи
+          maxLength: 254
+        contact_phone:
+          type: string
+          title: Телефон для связи
+          maxLength: 50
+        consent_pd:
+          type: boolean
+          title: Согласие на обработку ПДн
+      required:
+      - aircraft_type
+      - contact_email
+      - purpose
+      - valid_from
+      - valid_to
+    ApplicationDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        registry_number:
+          type: string
+          readOnly: true
+          nullable: true
+          title: Регистрационный номер
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusF6aEnum'
+          readOnly: true
+          title: Статус
+        status_display:
+          type: string
+          readOnly: true
+        applicant:
+          type: integer
+          readOnly: true
+          title: Заявитель
+        applicant_name:
+          type: string
+          readOnly: true
+        organization_name:
+          type: string
+          readOnly: true
+        purpose:
+          type: string
+          readOnly: true
+          title: Цель АФС
+        valid_from:
+          type: string
+          format: date
+          readOnly: true
+          title: Дата начала
+        valid_to:
+          type: string
+          format: date
+          readOnly: true
+          title: Дата окончания
+        area_ha:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+          title: Площадь, га
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        submitted_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Отправлено
+        sla_deadline:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Срок рассмотрения
+        aircraft_type:
+          type: string
+          readOnly: true
+          title: Тип воздушного судна / БПЛА
+        aircraft_reg_number:
+          type: string
+          readOnly: true
+          title: Регистрационный номер
+        area_geojson:
+          readOnly: true
+          title: Полигон (GeoJSON)
+        contact_email:
+          type: string
+          format: email
+          readOnly: true
+          title: Email для связи
+        contact_phone:
+          type: string
+          readOnly: true
+          title: Телефон для связи
+        consent_pd:
+          type: boolean
+          readOnly: true
+          title: Согласие на обработку ПДн
+        approved_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Утверждено
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatusHistory'
+          readOnly: true
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+          readOnly: true
+      required:
+      - aircraft_reg_number
+      - aircraft_type
+      - applicant
+      - applicant_name
+      - approved_at
+      - area_geojson
+      - area_ha
+      - consent_pd
+      - contact_email
+      - contact_phone
+      - created_at
+      - documents
+      - history
+      - id
+      - organization_name
+      - purpose
+      - registry_number
+      - sla_deadline
+      - status
+      - status_display
+      - submitted_at
+      - updated_at
+      - valid_from
+      - valid_to
+    ApplicationList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        registry_number:
+          type: string
+          readOnly: true
+          nullable: true
+          title: Регистрационный номер
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusF6aEnum'
+          readOnly: true
+          title: Статус
+        status_display:
+          type: string
+          readOnly: true
+        applicant:
+          type: integer
+          readOnly: true
+          title: Заявитель
+        applicant_name:
+          type: string
+          readOnly: true
+        organization_name:
+          type: string
+          readOnly: true
+        purpose:
+          type: string
+          readOnly: true
+          title: Цель АФС
+        valid_from:
+          type: string
+          format: date
+          readOnly: true
+          title: Дата начала
+        valid_to:
+          type: string
+          format: date
+          readOnly: true
+          title: Дата окончания
+        area_ha:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+          title: Площадь, га
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        submitted_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Отправлено
+        sla_deadline:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Срок рассмотрения
+      required:
+      - applicant
+      - applicant_name
+      - area_ha
+      - created_at
+      - id
+      - organization_name
+      - purpose
+      - registry_number
+      - sla_deadline
+      - status
+      - status_display
+      - submitted_at
+      - valid_from
+      - valid_to
+    ChangePassword:
+      type: object
+      properties:
+        old_password:
+          type: string
+        new_password:
+          type: string
+          minLength: 8
+      required:
+      - new_password
+      - old_password
+    CompleteUpload:
+      type: object
+      properties:
+        parts:
+          type: array
+          items:
+            $ref: '#/components/schemas/UploadedPart'
+        checksum_sha256:
+          type: string
+          maxLength: 64
+      required:
+      - parts
+    DecisionEnum:
+      enum:
+      - approved
+      - rejected
+      type: string
+      description: |-
+        * `approved` - Утверждено
+        * `rejected` - Отклонено
+    DocTypeEnum:
+      enum:
+      - permission
+      - control_act
+      type: string
+      description: |-
+        * `permission` - Разрешение на АФС
+        * `control_act` - Акт контрольного просмотра
+    Document:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        doc_type:
+          allOf:
+          - $ref: '#/components/schemas/DocTypeEnum'
+          readOnly: true
+          title: Тип документа
+        doc_type_display:
+          type: string
+          readOnly: true
+        number:
+          type: string
+          readOnly: true
+          title: Номер
+        status:
+          allOf:
+          - $ref: '#/components/schemas/DocumentStatusEnum'
+          readOnly: true
+          title: Статус
+        status_display:
+          type: string
+          readOnly: true
+        application:
+          type: integer
+          readOnly: true
+          title: Заявление
+        qr_token:
+          type: string
+          format: uuid
+          readOnly: true
+          title: QR-токен
+        approved_by:
+          type: integer
+          readOnly: true
+          nullable: true
+          title: Утвердил
+        approved_by_name:
+          type: string
+          readOnly: true
+          nullable: true
+        approved_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Утверждён
+        download_url:
+          type: string
+          nullable: true
+          readOnly: true
+        approvals:
+          type: array
+          items:
+            $ref: '#/components/schemas/DocumentApproval'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - application
+      - approvals
+      - approved_at
+      - approved_by
+      - approved_by_name
+      - created_at
+      - doc_type
+      - doc_type_display
+      - download_url
+      - id
+      - number
+      - qr_token
+      - status
+      - status_display
+    DocumentApproval:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+          title: Пользователь
+        user_name:
+          type: string
+          readOnly: true
+        role_code:
+          type: string
+          readOnly: true
+          title: Роль
+        decision:
+          allOf:
+          - $ref: '#/components/schemas/DecisionEnum'
+          readOnly: true
+          title: Решение
+        comment:
+          type: string
+          readOnly: true
+          title: Комментарий
+        ip_address:
+          type: string
+          readOnly: true
+          nullable: true
+          title: IP
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - comment
+      - created_at
+      - decision
+      - id
+      - ip_address
+      - role_code
+      - user
+      - user_name
+    DocumentStatusEnum:
+      enum:
+      - draft
+      - approved
+      - issued
+      - revoked
+      type: string
+      description: |-
+        * `draft` - Черновик
+        * `approved` - Утверждён
+        * `issued` - Выдан
+        * `revoked` - Отозван
+    Login:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+      required:
+      - password
+      - username
+    MaterialBatch:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/MaterialBatchStatusEnum'
+          readOnly: true
+          title: Статус
+        status_display:
+          type: string
+          readOnly: true
+        total_bytes:
+          type: integer
+          readOnly: true
+        file_count:
+          type: integer
+          readOnly: true
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/MaterialFile'
+          readOnly: true
+        submitted_by:
+          type: integer
+          readOnly: true
+          nullable: true
+          title: Отправил на рассмотрение
+        submitted_by_name:
+          type: string
+          readOnly: true
+          nullable: true
+        submitted_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Отправлено на рассмотрение
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - file_count
+      - files
+      - id
+      - status
+      - status_display
+      - submitted_at
+      - submitted_by
+      - submitted_by_name
+      - total_bytes
+      - updated_at
+    MaterialBatchStatusEnum:
+      enum:
+      - uploading
+      - processing
+      - ready
+      - submitted
+      - partial
+      - failed
+      type: string
+      description: |-
+        * `uploading` - Загрузка
+        * `processing` - Обработка
+        * `ready` - Готово к отправке
+        * `submitted` - Отправлено на рассмотрение
+        * `partial` - Частично загружено
+        * `failed` - Ошибка
+    MaterialFile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        original_name:
+          type: string
+          readOnly: true
+          title: Имя файла
+        content_type:
+          type: string
+          readOnly: true
+          title: Тип
+        size_bytes:
+          type: integer
+          readOnly: true
+          title: Размер, байт
+        status:
+          allOf:
+          - $ref: '#/components/schemas/MaterialFileStatusEnum'
+          readOnly: true
+          title: Статус
+        status_display:
+          type: string
+          readOnly: true
+        etag:
+          type: string
+          readOnly: true
+        checksum_sha256:
+          type: string
+          readOnly: true
+          title: SHA-256
+        metadata:
+          readOnly: true
+          title: Метаданные
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        download_url:
+          type: string
+          nullable: true
+          readOnly: true
+      required:
+      - checksum_sha256
+      - content_type
+      - created_at
+      - download_url
+      - etag
+      - id
+      - metadata
+      - original_name
+      - size_bytes
+      - status
+      - status_display
+    MaterialFileStatusEnum:
+      enum:
+      - uploaded
+      - processing
+      - ready
+      - failed
+      type: string
+      description: |-
+        * `uploaded` - Загружен
+        * `processing` - Обработка
+        * `ready` - Готов
+        * `failed` - Ошибка
+    PartPresign:
+      type: object
+      properties:
+        part_numbers:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+          maxItems: 200
+      required:
+      - part_numbers
+    PublicDocument:
+      type: object
+      properties:
+        doc_type_display:
+          type: string
+          readOnly: true
+        number:
+          type: string
+          title: Номер
+          maxLength: 32
+        status_display:
+          type: string
+          readOnly: true
+        approved_at:
+          type: string
+          format: date-time
+          nullable: true
+          title: Утверждён
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - doc_type_display
+      - number
+      - status_display
+    RoleEnum:
+      enum:
+      - applicant
+      - officer
+      - chief
+      - geodesy
+      - admin
+      - auditor
+      type: string
+      description: |-
+        * `applicant` - Заявитель
+        * `officer` - Офицер Конторы
+        * `chief` - Начальник Конторы
+        * `geodesy` - ГП «Белгеодезия»
+        * `admin` - Администратор
+        * `auditor` - Аудитор
+    StatusF6aEnum:
+      enum:
+      - draft
+      - in_review
+      - permission_approval
+      - revision_requested
+      - rejected
+      - approved
+      - materials_pending
+      - materials_review
+      - act_refused
+      - completed
+      - archived
+      - withdrawn
+      - expired
+      - cancelled
+      type: string
+      description: |-
+        * `draft` - Черновик
+        * `in_review` - Заявка на рассмотрении
+        * `permission_approval` - Заявка на утверждении
+        * `revision_requested` - Отправлено на доработку
+        * `rejected` - Отклонено
+        * `approved` - Заявка одобрена
+        * `materials_pending` - Ожидание материалов
+        * `materials_review` - АФС на контрольном просмотре
+        * `act_refused` - Отказано в выдаче акта
+        * `completed` - Закрыта
+        * `archived` - Архив
+        * `withdrawn` - Отозвано
+        * `expired` - Истекло
+        * `cancelled` - Отменено
+    StatusHistory:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusF6aEnum'
+          title: Статус
+        status_display:
+          type: string
+          readOnly: true
+        comment:
+          type: string
+          title: Комментарий
+        changed_by:
+          type: integer
+          nullable: true
+          title: Изменил
+        changed_by_name:
+          type: string
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - changed_by_name
+      - created_at
+      - id
+      - status
+      - status_display
+    UploadInit:
+      type: object
+      properties:
+        filename:
+          type: string
+          maxLength: 500
+        content_type:
+          type: string
+          maxLength: 200
+        size_bytes:
+          type: integer
+          minimum: 1
+      required:
+      - filename
+      - size_bytes
+    UploadInitResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        upload_id:
+          type: string
+          readOnly: true
+          title: S3 UploadId
+        storage_key:
+          type: string
+          readOnly: true
+          title: Ключ в S3
+        filename:
+          type: string
+          readOnly: true
+          title: Имя файла
+        content_type:
+          type: string
+          readOnly: true
+          title: Тип
+        size_bytes:
+          type: integer
+          readOnly: true
+          title: Размер, байт
+        part_size:
+          type: integer
+          readOnly: true
+          title: Размер части, байт
+        part_count:
+          type: integer
+          readOnly: true
+          title: Количество частей
+        status:
+          allOf:
+          - $ref: '#/components/schemas/UploadInitResponseStatusEnum'
+          readOnly: true
+          title: Статус
+      required:
+      - content_type
+      - filename
+      - id
+      - part_count
+      - part_size
+      - size_bytes
+      - status
+      - storage_key
+      - upload_id
+    UploadInitResponseStatusEnum:
+      enum:
+      - initiated
+      - completed
+      - aborted
+      type: string
+      description: |-
+        * `initiated` - Инициирована
+        * `completed` - Завершена
+        * `aborted` - Отменена
+    UploadedPart:
+      type: object
+      properties:
+        part_number:
+          type: integer
+          minimum: 1
+        etag:
+          type: string
+          maxLength: 200
+      required:
+      - etag
+      - part_number
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          readOnly: true
+          title: Имя пользователя
+          description: Обязательное поле. Не более 150 символов. Только буквы, цифры
+            и символы @/./+/-/_.
+        full_name:
+          type: string
+          title: ФИО
+          maxLength: 255
+        display_name:
+          type: string
+          readOnly: true
+        email:
+          title: Адрес электронной почты
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        phone:
+          type: string
+          title: Телефон
+          maxLength: 50
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+          title: Роль
+        role_display:
+          type: string
+          readOnly: true
+        organization:
+          type: integer
+          nullable: true
+          title: Организация
+        organization_name:
+          type: string
+          readOnly: true
+          nullable: true
+        must_change_password:
+          type: boolean
+          readOnly: true
+          title: Требуется смена пароля
+      required:
+      - display_name
+      - id
+      - must_change_password
+      - organization_name
+      - role
+      - role_display
+      - username

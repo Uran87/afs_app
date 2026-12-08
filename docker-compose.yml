@@ -1,0 +1,141 @@
+﻿services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-afs}
+      POSTGRES_USER: ${POSTGRES_USER:-afs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-afs}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-afs} -d ${POSTGRES_DB:-afs}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+
+  minio:
+    # MinIO community images removed from Docker Hub/Quay in 2026.
+    # Silo — совместимый форк с тем же S3 API и on-disk format.
+    image: pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    ports:
+      - "9100:9000"
+      - "9101:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9000/minio/health/live || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-change-me}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-1}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,testserver,backend}
+      POSTGRES_DB: ${POSTGRES_DB:-afs}
+      POSTGRES_USER: ${POSTGRES_USER:-afs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-afs}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8095,http://127.0.0.1:8095}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-http://localhost:8095,http://127.0.0.1:8095}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8095}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      USE_S3: ${USE_S3:-1}
+      S3_BUCKET: ${S3_BUCKET:-afs}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-http://minio:9000}
+      S3_PUBLIC_ENDPOINT_URL: ${S3_PUBLIC_ENDPOINT_URL:-http://localhost:9100}
+      S3_CORS_ORIGINS: ${S3_CORS_ORIGINS:-http://localhost:8095,http://127.0.0.1:8095}
+      S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_USE_SSL: ${S3_USE_SSL:-0}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_TASK_ALWAYS_EAGER: "0"
+      EMAIL_BACKEND: ${EMAIL_BACKEND:-django.core.mail.backends.console.EmailBackend}
+      EMAIL_HOST: ${EMAIL_HOST:-localhost}
+      EMAIL_PORT: ${EMAIL_PORT:-25}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      EMAIL_USE_TLS: ${EMAIL_USE_TLS:-1}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-afs@example.by}
+    volumes:
+      - media_data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    command: >
+      sh -c "python manage.py ensure_s3_bucket &&
+             python manage.py migrate &&
+             python manage.py seed_demo &&
+             python manage.py seed_map &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120"
+
+  worker:
+    build:
+      context: ./backend
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-change-me}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-1}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,testserver,backend}
+      POSTGRES_DB: ${POSTGRES_DB:-afs}
+      POSTGRES_USER: ${POSTGRES_USER:-afs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-afs}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      USE_S3: ${USE_S3:-1}
+      S3_BUCKET: ${S3_BUCKET:-afs}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-http://minio:9000}
+      S3_PUBLIC_ENDPOINT_URL: ${S3_PUBLIC_ENDPOINT_URL:-http://localhost:9100}
+      S3_CORS_ORIGINS: ${S3_CORS_ORIGINS:-http://localhost:8095,http://127.0.0.1:8095}
+      S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_USE_SSL: ${S3_USE_SSL:-0}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_TASK_ALWAYS_EAGER: "0"
+    depends_on:
+      backend:
+        condition: service_started
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    command: celery -A config worker --beat --loglevel=info --concurrency=2
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_MAPS_BY_API_KEY: ${MAPS_BY_API_KEY:-}
+    ports:
+      - "${APP_PORT:-8095}:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+  media_data:
+
+

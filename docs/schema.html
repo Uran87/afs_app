@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АФС-Платформа — схема проекта</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#17202a; --muted:#667085; --line:#e4e7ec; --accent:#1f5eff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  header { padding:36px 28px 20px; max-width:1400px; margin:0 auto; }
+  header h1 { margin:0 0 6px; font-size:30px; letter-spacing:-.02em; }
+  header p { margin:0; color:var(--muted); }
+  main { max-width:1400px; margin:0 auto; padding:0 28px 60px; display:grid; gap:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px 22px; box-shadow:0 1px 2px rgba(16,24,40,.04); overflow:auto; }
+  .card-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .card-head h2 { font-size:17px; margin:0; }
+  .num { font:600 12px/1 ui-monospace,Consolas,monospace; color:var(--accent); background:#eef3ff; border-radius:6px; padding:6px 7px; }
+  .mermaid { margin:0; text-align:center; min-height:80px; }
+  .mermaid svg { max-width:100%; height:auto; }
+  footer { max-width:1400px; margin:0 auto; padding:0 28px 40px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>АФС-Платформа — схема проекта</h1>
+  <p>C4-контекст, контейнеры, компоненты, модель данных, сценарии и деплой. Файл сгенерирован из <code>docs/02-architecture.md</code>.</p>
+</header>
+<main>
+    <section class="card">
+      <div class="card-head"><span class="num">01</span><h2>2.2. C4-контекст</h2></div>
+      <pre class="mermaid">flowchart TB
+    subgraph USERS["Пользователи"]
+        A["Заявитель&lt;br/&gt;юрлицо / ИП"]
+        O["Офицер Конторы"]
+        H["Начальник Конторы"]
+        C["Комиссия&lt;br/&gt;Контора + Госкомимущество"]
+        B["Специалист&lt;br/&gt;ГП «Белгеодезия»"]
+        ADM["Администратор"]
+        AUD["Аудитор"]
+    end
+
+    P(("Платформа АФС&lt;br/&gt;React + OpenLayers&lt;br/&gt;Django"))
+
+    subgraph EXT["Внешние системы"]
+        MAIL["Email / SMS&lt;br/&gt;уведомления"]
+        MAPSRC["Источник базовой карты&lt;br/&gt;растр + вектор заказчика"]
+        TOPO["Топографы /&lt;br/&gt;Белгеодезия"]
+    end
+
+    A --&gt; P
+    O --&gt; P
+    H --&gt; P
+    C --&gt; P
+    B --&gt; P
+    ADM --&gt; P
+    AUD --&gt; P
+    P --&gt; MAIL
+    MAPSRC --&gt; P
+    P --&gt; TOPO</pre>
+    </section>
+    <section class="card">
+      <div class="card-head"><span class="num">02</span><h2>2.3. C4-контейнеры</h2></div>
+      <pre class="mermaid">flowchart TB
+    subgraph CLIENTS["Клиенты"]
+        WEB["React SPA&lt;br/&gt;TypeScript + OpenLayers"]
+        PWA["PWA / адаптивный web&lt;br/&gt;мобильный сценарий"]
+    end
+
+    NGX["Nginx&lt;br/&gt;статика · reverse proxy · тайлы"]
+    API["Django&lt;br/&gt;модульный монолит"]
+    WORKER["Celery worker&lt;br/&gt;scan · preview · PDF · notify"]
+    TILES["Tile service&lt;br/&gt;MVT из PostGIS&lt;br/&gt;+ статические тайлы"]
+
+    subgraph DATA["Данные"]
+        PG[("PostgreSQL 16&lt;br/&gt;+ PostGIS")]
+        REDIS[("Redis&lt;br/&gt;cache + broker")]
+        STORAGE[("S3 / MinIO&lt;br/&gt;NFS — адаптер")]
+    end
+
+    WEB --&gt; NGX
+    PWA --&gt; NGX
+    NGX --&gt; API
+    NGX --&gt; TILES
+    NGX --&gt; WEB
+    API --&gt; PG
+    API --&gt; REDIS
+    API --&gt; STORAGE
+    API --&gt; WORKER
+    TILES --&gt; PG
+    TILES --&gt; STORAGE
+    WORKER --&gt; PG
+    WORKER --&gt; STORAGE
+    WORKER --&gt; REDIS</pre>
+    </section>
+    <section class="card">
+      <div class="card-head"><span class="num">03</span><h2>2.4. Схема компонентов</h2></div>
+      <pre class="mermaid">flowchart LR
+    subgraph FE["Frontend · React"]
+        FE1["Login"]
+        FE2["Application Wizard"]
+        FE3["OpenLayers Map"]
+        FE4["Upload Manager"]
+        FE5["Review Workspace"]
+        FE6["Documents &amp; QR"]
+        FE7["Reports"]
+        FE8["Admin"]
+    end
+
+    subgraph BE["Backend · Django"]
+        B1["Auth"]
+        B2["Users &amp; Roles"]
+        B3["Applications"]
+        B4["Workflow &amp; SLA"]
+        B5["Documents &amp; Approval"]
+        B6["GIS &amp; Tiles"]
+        B7["Media &amp; Storage"]
+        B8["Review &amp; Commission"]
+        B9["Reports"]
+        B10["Notifications"]
+        B11["Audit"]
+        B12["Admin &amp; Dictionaries"]
+    end
+
+    subgraph INFRA["Infrastructure"]
+        D1[("PostgreSQL&lt;br/&gt;PostGIS")]
+        D2[("S3 / NFS")]
+        D3[("Redis")]
+    end
+
+    FE1 --&gt; B1
+    FE2 --&gt; B3
+    FE3 --&gt; B6
+    FE4 --&gt; B7
+    FE5 --&gt; B8
+    FE6 --&gt; B5
+    FE7 --&gt; B9
+    FE8 --&gt; B12
+
+    B1 --&gt; B2
+    B2 --&gt; D1
+    B3 --&gt; B4
+    B3 --&gt; D1
+    B4 --&gt; D3
+    B5 --&gt; D1
+    B5 --&gt; D2
+    B6 --&gt; D1
+    B6 --&gt; D2
+    B7 --&gt; D1
+    B7 --&gt; D2
+    B8 --&gt; D1
+    B8 --&gt; D2
+    B9 --&gt; D1
+    B10 --&gt; D3
+    B11 --&gt; D1
+    B12 --&gt; D1</pre>
+    </section>
+    <section class="card">
+      <div class="card-head"><span class="num">04</span><h2>2.5. Модель данных (ERD)</h2></div>
+      <pre class="mermaid">erDiagram
+    ORGANIZATION ||--o{ USER : employs
+    ORGANIZATION ||--o{ APPLICATION : submits
+    USER ||--o{ APPLICATION : creates
+    USER }o--o{ ROLE : has
+    ROLE }o--o{ PRIVILEGE : includes
+
+    APPLICATION ||--|{ APPLICATION_AREA : contains
+    APPLICATION ||--o{ ATTACHMENT : has
+    APPLICATION ||--o{ STATUS_HISTORY : logs
+    APPLICATION ||--o| PERMISSION : produces
+    APPLICATION ||--o{ MATERIAL_BATCH : has
+    APPLICATION ||--o| REVIEW : has
+    APPLICATION ||--o{ NOTIFICATION : triggers
+
+    PERMISSION ||--o{ DOCUMENT : generates
+    MATERIAL_BATCH ||--o{ MATERIAL_FILE : contains
+    REVIEW ||--o{ ANNOTATION : contains
+    REVIEW ||--o| CONTROL_ACT : produces
+
+    CONTROL_ACT ||--o{ DOCUMENT_APPROVAL : approved_by
+    CONTROL_ACT ||--o{ COMMISSION_VOTE : voted
+    COMMISSION ||--o{ COMMISSION_MEMBER : consists_of
+    COMMISSION ||--o{ COMMISSION_VOTE : conducts
+
+    DOCUMENT ||--o{ DOCUMENT_APPROVAL : approved_by
+    DOCUMENT ||--o| QR_TOKEN : has
+    SENSITIVE_OBJECT }o--|| MAP_LAYER : belongs_to
+    USER ||--o{ AUDIT_EVENT : performs
+
+    USER {
+        uuid id PK
+        string username UK
+        string password_hash
+        string full_name
+        string email
+        string phone
+        uuid organization_id FK
+        boolean is_active
+        boolean must_change_password
+        datetime last_login_at
+    }
+
+    APPLICATION {
+        uuid id PK
+        string registry_number UK
+        uuid organization_id FK
+        uuid applicant_id FK
+        string status
+        datetime submitted_at
+        datetime sla_deadline
+        decimal area_ha
+        string purpose
+        date valid_from
+        date valid_to
+        string aircraft_type
+        string aircraft_reg_number
+        string contact_email
+        string contact_phone
+        boolean consent_pd
+    }
+
+    APPLICATION_AREA {
+        uuid id PK
+        uuid application_id FK
+        geometry geom
+        string crs
+        decimal area_ha
+        decimal perimeter_km
+        string source
+    }
+
+    PERMISSION {
+        uuid id PK
+        string number UK
+        uuid application_id FK
+        string status
+        date valid_from
+        date valid_to
+        string conditions
+        uuid approved_by FK
+        datetime approved_at
+        string pdf_path
+        string qr_token
+    }
+
+    MATERIAL_BATCH {
+        uuid id PK
+        uuid application_id FK
+        string status
+        bigint total_bytes
+        int file_count
+        string upload_id
+        datetime uploaded_at
+        string checksum
+    }
+
+    MATERIAL_FILE {
+        uuid id PK
+        uuid batch_id FK
+        string filename
+        string mime_type
+        bigint size_bytes
+        string storage_backend
+        string storage_key
+        string sha256
+        string scan_status
+        json metadata
+    }
+
+    REVIEW {
+        uuid id PK
+        uuid application_id FK
+        string status
+        uuid reviewer_id FK
+        datetime started_at
+        datetime completed_at
+        string conclusion
+    }
+
+    ANNOTATION {
+        uuid id PK
+        uuid review_id FK
+        uuid file_id FK
+        string type
+        geometry geom
+        decimal time_offset_sec
+        string category
+        string comment
+        boolean excluded
+    }
+
+    CONTROL_ACT {
+        uuid id PK
+        string number UK
+        uuid review_id FK
+        string status
+        string pdf_path
+        string qr_token
+        datetime approved_at
+    }
+
+    DOCUMENT_APPROVAL {
+        uuid id PK
+        uuid document_id FK
+        uuid user_id FK
+        string role_code
+        string decision
+        string comment
+        string ip_address
+        datetime created_at
+    }
+
+    SENSITIVE_OBJECT {
+        uuid id PK
+        string name
+        string category
+        string secrecy_level
+        geometry geom
+        int min_scale
+        boolean active
+    }</pre>
+    </section>
+    <section class="card">
+      <div class="card-head"><span class="num">05</span><h2>2.6. Ключевой сценарий: заявление → разрешение</h2></div>
+      <pre class="mermaid">sequenceDiagram
+    autonumber
+    actor A as Заявитель
+    participant UI as React / OpenLayers
+    participant API as Django
+    participant GIS as GIS Service
+    participant WF as Workflow
+    participant DOC as Documents
+    participant NT as Notification
+
+    A-&gt;&gt;UI: Логин / пароль
+    UI-&gt;&gt;API: POST /auth/login
+    API--&gt;&gt;UI: JWT / cookie
+    A-&gt;&gt;UI: Заполняет заявление
+    UI-&gt;&gt;GIS: Проверить полигон и ограничения
+    GIS--&gt;&gt;UI: Площадь, пересечения, предупреждения
+    UI-&gt;&gt;API: Сохранить черновик
+    API--&gt;&gt;UI: Черновик
+    A-&gt;&gt;UI: Отправить заявление
+    UI-&gt;&gt;API: Submit
+    API-&gt;&gt;WF: Запустить процесс и SLA
+    API-&gt;&gt;DOC: Сформировать проект разрешения
+    DOC--&gt;&gt;WF: PDF + QR
+    WF-&gt;&gt;API: Утверждение начальником
+    API-&gt;&gt;DOC: Зафиксировать approval и пересобрать PDF
+    DOC--&gt;&gt;API: PDF + QR
+    API-&gt;&gt;NT: Уведомить заявителя
+    NT--&gt;&gt;A: Email + ссылка в ЛК</pre>
+    </section>
+    <section class="card">
+      <div class="card-head"><span class="num">06</span><h2>2.7. Ключевой сценарий: материалы → акт</h2></div>
+      <pre class="mermaid">sequenceDiagram
+    autonumber
+    actor A as Заявитель
+    participant API as Django
+    participant ST as S3 / NFS
+    participant Q as Redis / Celery
+    participant SC as Scanner
+    participant REV as Review
+    participant COM as Комиссия
+    participant DOC as Documents
+
+    A-&gt;&gt;API: Начать загрузку материалов
+    API-&gt;&gt;ST: Создать upload / multipart
+    API--&gt;&gt;A: UploadId / chunk URLs
+    loop Части файлов
+        A-&gt;&gt;ST: PUT part / chunk
+    end
+    A-&gt;&gt;API: Завершить загрузку + checksums
+    API-&gt;&gt;ST: Complete / verify
+    API-&gt;&gt;Q: material.uploaded
+    Q-&gt;&gt;SC: Проверить антивирусом и метаданные
+    SC-&gt;&gt;Q: material.scanned
+    Q-&gt;&gt;REV: Создать задачу просмотра
+    REV-&gt;&gt;COM: Назначить проверяющих
+    COM-&gt;&gt;REV: Аннотации, исключения, решение
+    REV-&gt;&gt;DOC: Проект акта и протокола
+    DOC-&gt;&gt;API: Утверждение комиссией
+    API--&gt;&gt;A: Акт PDF + QR</pre>
+    </section>
+    <section class="card">
+      <div class="card-head"><span class="num">07</span><h2>2.8. Процессная схема</h2></div>
+      <pre class="mermaid">flowchart TD
+    S["Пользователь входит&lt;br/&gt;логин + пароль"] --&gt; A["Заявитель создаёт заявление&lt;br/&gt;данные + полигон + файлы"]
+    A --&gt; B["Регистрация&lt;br/&gt;номер + SLA"]
+    B --&gt; C{"Проверка офицером"}
+    C --&gt;|Нужны правки| D["Возврат на доработку"]
+    D --&gt; A
+    C --&gt;|Отказ| E["Отказ с основанием"]
+    C --&gt;|Одобрено| F["Проект разрешения"]
+    F --&gt; G["Утверждение начальником&lt;br/&gt;запись в аудите"]
+    G --&gt; H["Разрешение выдано&lt;br/&gt;PDF + QR + email"]
+    H --&gt; I["Выполнение АФС"]
+    I --&gt; J["Загрузка материалов&lt;br/&gt;1 ГБ – 2,5 ТБ"]
+    J --&gt; K{"Контрольный просмотр"}
+    K --&gt;|Брак / неполнота| L["Возврат материалов"]
+    L --&gt; J
+    K --&gt;|Принято| M["Проект акта"]
+    M --&gt; N["Комиссия&lt;br/&gt;Контора + Госкомимущество"]
+    N --&gt; O["Утверждение акта&lt;br/&gt;голосование + аудит"]
+    O --&gt; P["Передача топографам&lt;br/&gt;обновление карты"]
+    P --&gt; Q["Завершение&lt;br/&gt;архив 5 лет"]</pre>
+    </section>
+    <section class="card">
+      <div class="card-head"><span class="num">08</span><h2>2.9. Деплой</h2></div>
+      <pre class="mermaid">flowchart TB
+    subgraph DC["ЦОД на территории РБ"]
+        subgraph APP["Прикладной контур"]
+            NGX["Nginx&lt;br/&gt;WAF / TLS / статика"]
+            API["Django&lt;br/&gt;app"]
+            WORKER["Celery worker"]
+            TILES["Tile service&lt;br/&gt;MVT + static"]
+        end
+        PG[("PostgreSQL 16&lt;br/&gt;PostGIS")]
+        REDIS[("Redis")]
+        STORAGE[("S3 / MinIO&lt;br/&gt;NFS — адаптер")]
+        BACKUP[("Backup")]
+    end
+
+    U["Пользователи"] --&gt; NGX
+    NGX --&gt; API
+    NGX --&gt; TILES
+    API --&gt; PG
+    API --&gt; REDIS
+    API --&gt; STORAGE
+    API --&gt; WORKER
+    WORKER --&gt; PG
+    WORKER --&gt; STORAGE
+    TILES --&gt; PG
+    TILES --&gt; STORAGE
+    PG --&gt; BACKUP
+    STORAGE --&gt; BACKUP</pre>
+    </section>
+</main>
+<footer>Если диаграммы не отображаются, откройте файл при наличии доступа к CDN Mermaid или используйте Markdown-версию в docs/02-architecture.md.</footer>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose', flowchart: { htmlLabels: true, curve: 'basis' }, er: { layoutDirection: 'TB' } });
+</script>
+</body>
+</html>
