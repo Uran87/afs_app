@@ -201,26 +201,7 @@ export function NewApplicationPage() {
                 ))}
               </select>
             </label>
-            {aircraftId !== '' && (
-              <div className="grid-2">
-                <label className="field">
-                  <span>Тип ВС / БПЛА</span>
-                  <input
-                    value={aircraftType}
-                    readOnly
-                    className="input-readonly"
-                  />
-                </label>
-                <label className="field">
-                  <span>Регистрационный номер</span>
-                  <input
-                    value={aircraftReg}
-                    readOnly
-                    className="input-readonly"
-                  />
-                </label>
-              </div>
-            )}
+
             <div className="grid-2">
               <label className="field">
                 <span>Дата начала</span>
