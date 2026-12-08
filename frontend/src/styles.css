@@ -1363,21 +1363,21 @@ textarea {
   bottom: 10px;
   z-index: 10;
   display: flex;
-  gap: 6px;
-  padding: 6px;
+  gap: 3px;
+  padding: 3px;
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.16);
 }
 
 .base-map-tile {
   position: relative;
-  width: 84px;
-  height: 58px;
+  width: 26px;
+  height: 18px;
   padding: 0;
-  border: 2px solid transparent;
-  border-radius: 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
   overflow: hidden;
   cursor: pointer;
   background: #eef2f6;
@@ -1391,17 +1391,7 @@ textarea {
 }
 
 .base-map-tile span {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 10px 4px 3px;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.15;
-  text-align: center;
-  color: #fff;
-  background: linear-gradient(transparent, rgba(15, 23, 42, 0.78));
+  display: none;
 }
 
 .base-map-tile:hover {
@@ -1419,12 +1409,21 @@ textarea {
 }
 
 .map-wrap .ol-attribution {
-  right: auto;
-  left: 8px;
+  display: none;
 }
 
-.map-wrap .ol-attribution ul {
-  font-size: 10px;
+.map-wrap .ol-zoom {
+  top: auto;
+  left: auto;
+  right: 10px;
+  bottom: 52px;
+}
+
+.map-wrap .ol-rotate {
+  top: auto;
+  left: auto;
+  right: 10px;
+  bottom: 108px;
 }
 
 .area-pill {

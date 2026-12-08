@@ -530,7 +530,7 @@ export function ApplicationsPage() {
                 className="btn btn-ghost"
                 onClick={() => setMapMode(false)}
               >
-                Вернуться в режим таблицы
+                Режим таблицы
               </button>
               {isApplicant && (
                 <Link to="/applications/new" className="btn btn-primary">

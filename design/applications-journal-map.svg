@@ -109,17 +109,23 @@
     <g id="button-table-mode">
       <rect x="966" y="184" width="252" height="36" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
       <path d="M984 194l-8 3v18l8-3 8 3 8-3v-18l-8 3z" fill="none" stroke="#344054" stroke-width="1.8"/>
-      <text x="1092" y="207" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#344054" text-anchor="middle">Вернуться в режим таблицы</text>
+      <text x="1092" y="207" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#344054" text-anchor="middle">Режим таблицы</text>
     </g>
     <g id="button-new-application">
       <rect x="1228" y="184" width="172" height="36" rx="8" fill="#2f5a7a"/>
       <text x="1314" y="207" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Новая заявка</text>
     </g>
     <g id="map-zoom-controls">
-      <rect x="1366" y="470" width="32" height="32" rx="6" fill="#ffffff" stroke="#d2dae5" stroke-width="1.5"/>
-      <text x="1382" y="492" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#344054" text-anchor="middle">+</text>
-      <rect x="1366" y="504" width="32" height="32" rx="6" fill="#ffffff" stroke="#d2dae5" stroke-width="1.5"/>
-      <text x="1382" y="526" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#344054" text-anchor="middle">−</text>
+      <rect x="1370" y="574" width="32" height="32" rx="6" fill="#ffffff" stroke="#d2dae5" stroke-width="1.5"/>
+      <text x="1386" y="596" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#344054" text-anchor="middle">+</text>
+      <rect x="1370" y="608" width="32" height="32" rx="6" fill="#ffffff" stroke="#d2dae5" stroke-width="1.5"/>
+      <text x="1386" y="630" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#344054" text-anchor="middle">−</text>
+    </g>
+    <g id="base-map-switcher">
+      <rect x="1312" y="654" width="90" height="26" rx="8" fill="#ffffff" fill-opacity="0.94" stroke="#d2dae5" stroke-width="1"/>
+      <rect x="1315" y="657" width="26" height="18" rx="4" fill="#dfe9d8" stroke="#1f5eff" stroke-width="1"/>
+      <rect x="1344" y="657" width="26" height="18" rx="4" fill="#e7e2d2"/>
+      <rect x="1373" y="657" width="26" height="18" rx="4" fill="#cfdde8"/>
     </g>
   </g>
 
