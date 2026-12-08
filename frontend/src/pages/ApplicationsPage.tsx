@@ -341,18 +341,14 @@ export function ApplicationsPage() {
                   {overdueOnly ? 'Показать все' : 'Просроченные'}
                 </button>
                 {areaResults && (
-                  <>
-                    <span className="filter-chip active">
-                      По области: {areaResults.length}
-                    </span>
-                    <button
-                      type="button"
-                      className="filter-chip"
-                      onClick={clearAreaFilter}
-                    >
-                      Сбросить область
-                    </button>
-                  </>
+                  <button
+                    type="button"
+                    className="filter-chip active"
+                    onClick={clearAreaFilter}
+                    title="Снять выбор по области"
+                  >
+                    По области: {areaResults.length}
+                  </button>
                 )}
               </div>
             )}
@@ -482,23 +478,19 @@ export function ApplicationsPage() {
               {areaSearching ? (
                 <span className="muted small">Поиск по области…</span>
               ) : areaResults ? (
-                <span className="small">
-                  По области: <strong>{areaResults.length}</strong>
-                </span>
+                <button
+                  type="button"
+                  className="filter-chip active"
+                  onClick={clearAreaFilter}
+                  title="Снять выбор по области"
+                >
+                  По области: {areaResults.length}
+                </button>
               ) : (
                 <span className="muted small">
                   Нарисуйте область на карте, чтобы отфильтровать заявки по
                   территории.
                 </span>
-              )}
-              {areaResults && (
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-small"
-                  onClick={clearAreaFilter}
-                >
-                  Сбросить область
-                </button>
               )}
             </div>
 
@@ -581,23 +573,14 @@ export function ApplicationsPage() {
                         ? 'Создайте первую заявку и укажите область полёта на карте.'
                         : 'После подачи заявка появится в этом реестре.'}
               </p>
-              {areaResults ? (
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  onClick={clearAreaFilter}
-                >
-                  Сбросить область
-                </button>
-              ) : (
+              {!areaResults &&
                 isApplicant &&
                 !overdueOnly &&
                 !actionOnly && (
                   <Link to="/applications/new" className="btn btn-primary">
                     Создать заявку
                   </Link>
-                )
-              )}
+                )}
             </div>
           ) : (
             renderTable(tableItems)
