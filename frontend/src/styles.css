@@ -637,6 +637,19 @@ textarea {
   grid-column: 2;
   grid-row: 1;
   min-height: 0;
+  position: relative;
+}
+
+.journal-map-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .journal-map-area .map-wrap,
@@ -1307,6 +1320,30 @@ textarea {
 .map-actions {
   display: flex;
   gap: 6px;
+}
+
+.map-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid #c5cfdd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #344054;
+  cursor: pointer;
+}
+
+.map-icon-button:hover {
+  background: #f8fafc;
+}
+
+.map-icon-button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .base-map-switcher {

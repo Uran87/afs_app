@@ -35,21 +35,6 @@
     </g>
   </g>
 
-  <g id="page-head">
-    <text x="28" y="122" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#17202a">Мои заявки</text>
-    <text x="28" y="147" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#667085">Заявки на проведение аэрофотосъёмки и статусы их рассмотрения.</text>
-
-    <g id="button-table-mode">
-      <rect x="976" y="101" width="252" height="42" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
-      <path d="M994 111l-8 3v18l8-3 8 3 8-3v-18l-8 3z" fill="none" stroke="#344054" stroke-width="1.8"/>
-      <text x="1104" y="127" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#344054" text-anchor="middle">Вернуться в режим таблицы</text>
-    </g>
-    <g id="button-new-application">
-      <rect x="1240" y="101" width="172" height="42" rx="9" fill="#2f5a7a"/>
-      <text x="1326" y="127" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Новая заявка</text>
-    </g>
-  </g>
-
   <g id="filters-column">
     <text x="28" y="201" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#17202a">Фильтры</text>
     <text x="262" y="201" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#667085" text-anchor="end">Найдено: 5</text>
@@ -115,8 +100,20 @@
       <text x="1090" y="510" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#2f5a7a">2026/0005</text>
     </g>
     <g id="button-select-area">
-      <rect x="1240" y="184" width="156" height="34" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
-      <text x="1318" y="206" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054" text-anchor="middle">Выбрать область</text>
+      <rect x="310" y="184" width="36" height="34" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+      <path d="M320 194l7-2 9 3-2 11-9 1-5-7z" fill="none" stroke="#344054" stroke-width="1.8" stroke-dasharray="3 2"/>
+      <circle cx="320" cy="194" r="1.5" fill="#344054"/>
+      <circle cx="327" cy="192" r="1.5" fill="#344054"/>
+      <circle cx="336" cy="195" r="1.5" fill="#344054"/>
+    </g>
+    <g id="button-table-mode">
+      <rect x="966" y="184" width="252" height="36" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+      <path d="M984 194l-8 3v18l8-3 8 3 8-3v-18l-8 3z" fill="none" stroke="#344054" stroke-width="1.8"/>
+      <text x="1092" y="207" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#344054" text-anchor="middle">Вернуться в режим таблицы</text>
+    </g>
+    <g id="button-new-application">
+      <rect x="1228" y="184" width="172" height="36" rx="8" fill="#2f5a7a"/>
+      <text x="1314" y="207" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Новая заявка</text>
     </g>
     <g id="map-zoom-controls">
       <rect x="1366" y="470" width="32" height="32" rx="6" fill="#ffffff" stroke="#d2dae5" stroke-width="1.5"/>

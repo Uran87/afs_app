@@ -314,6 +314,7 @@ export function ApplicationsPage() {
         mapMode ? ' journal-map-screen' : ' applications-table-mode'
       }`}
     >
+      {!mapMode && (
       <div className="page-head applications-page-head">
         <div className="applications-head-main">
           <div className="applications-title-row">
@@ -385,6 +386,7 @@ export function ApplicationsPage() {
           )}
         </div>
       </div>
+      )}
 
       {error && <div className="alert alert-error">{error}</div>}
 
@@ -519,6 +521,20 @@ export function ApplicationsPage() {
               drawOnDemand
               highlightedApplicationId={hoveredId}
             />
+            <div className="journal-map-actions">
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => setMapMode(false)}
+              >
+                Вернуться в режим таблицы
+              </button>
+              {isApplicant && (
+                <Link to="/applications/new" className="btn btn-primary">
+                  Новая заявка
+                </Link>
+              )}
+            </div>
           </div>
 
           <div className="journal-table-area">

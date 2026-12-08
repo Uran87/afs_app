@@ -354,6 +354,31 @@ export function MapDraw({
       <div ref={targetRef} className="map" />
       <div className="map-toolbar">
         <div className="map-toolbar-left">
+          {drawOnDemand && (
+            <button
+              type="button"
+              className={`map-icon-button${drawing ? ' active' : ''}`}
+              onClick={() => setDrawing((value) => !value)}
+              aria-label={drawing ? 'Отменить выбор области' : 'Выбрать область'}
+              title={drawing ? 'Отменить выбор области' : 'Выбрать область'}
+              aria-pressed={drawing}
+            >
+              {drawing ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+                  <path d="M5 6l6-2 8 3-2 11-8 1-4-7z" strokeDasharray="3 2" />
+                  <circle cx="5" cy="6" r="1.5" fill="currentColor" stroke="none" />
+                  <circle cx="11" cy="4" r="1.5" fill="currentColor" stroke="none" />
+                  <circle cx="19" cy="7" r="1.5" fill="currentColor" stroke="none" />
+                  <circle cx="17" cy="18" r="1.5" fill="currentColor" stroke="none" />
+                  <circle cx="9" cy="19" r="1.5" fill="currentColor" stroke="none" />
+                </svg>
+              )}
+            </button>
+          )}
           <div className="map-overlay-toggles">
             {GIS_OVERLAYS.map((config) => (
               <label
@@ -375,6 +400,19 @@ export function MapDraw({
               </label>
             ))}
           </div>
+          {drawOnDemand && hasDrawing && (
+            <button
+              type="button"
+              className="map-icon-button"
+              onClick={clear}
+              aria-label="Очистить область"
+              title="Очистить область"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3" />
+              </svg>
+            </button>
+          )}
         </div>
         <div className="map-actions">
           {onUploadArea && (
@@ -386,16 +424,7 @@ export function MapDraw({
               Загрузить файл
             </button>
           )}
-          {drawOnDemand && (
-            <button
-              type="button"
-              className={`btn btn-small ${drawing ? 'btn-primary' : 'btn-ghost'}`}
-              onClick={() => setDrawing((value) => !value)}
-            >
-              {drawing ? 'Отменить выбор' : 'Выбрать область'}
-            </button>
-          )}
-          {hasDrawing && (
+          {!drawOnDemand && hasDrawing && (
             <button type="button" className="btn btn-ghost btn-small" onClick={clear}>
               Очистить
             </button>
