@@ -162,7 +162,7 @@ export function NewApplicationPage() {
             <h1>Новая заявка на АФС</h1>
             <p className="muted">
               Заполните данные, укажите область полёта на карте и отправьте
-              заявку в реестр.
+              заявку.
             </p>
           </div>
           <span className="area-pill">
@@ -171,7 +171,6 @@ export function NewApplicationPage() {
         </div>
         <div className="application-overview-body">
           <div className="application-overview-info stack">
-            <h3>Данные заявки</h3>
             <label className="field">
               <span>Цель аэрофотосъёмки</span>
               <textarea

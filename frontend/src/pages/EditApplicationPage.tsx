@@ -202,7 +202,6 @@ export function EditApplicationPage() {
         </div>
         <div className="application-overview-body">
           <div className="application-overview-info stack">
-            <h3>Данные заявки</h3>
             <label className="field">
               <span>Цель аэрофотосъёмки</span>
               <textarea
