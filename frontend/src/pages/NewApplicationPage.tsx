@@ -140,15 +140,6 @@ export function NewApplicationPage() {
 
   return (
     <div className="page">
-      <div className="page-head">
-        <div>
-          <h1>Новая заявка на АФС</h1>
-          <p className="muted">
-            Заполните данные, укажите область полёта на карте и отправьте заявку в реестр.
-          </p>
-        </div>
-      </div>
-
       {(!user?.email || !user?.phone) && (
         <div className="alert alert-warn">
           Укажите актуальные e-mail и номер телефона в личном кабинете.{' '}
@@ -166,8 +157,14 @@ export function NewApplicationPage() {
       {error && <div className="alert alert-error">{error}</div>}
 
       <section className="panel application-overview">
-        <div className="panel-head">
-          <h2>Заявка</h2>
+        <div className="panel-head application-detail-head">
+          <div>
+            <h1>Новая заявка на АФС</h1>
+            <p className="muted">
+              Заполните данные, укажите область полёта на карте и отправьте
+              заявку в реестр.
+            </p>
+          </div>
           <span className="area-pill">
             {areaHa ? `${areaHa.toLocaleString('ru-RU')} га` : 'площадь не задана'}
           </span>
