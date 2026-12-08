@@ -618,6 +618,13 @@ textarea {
   margin: 0;
 }
 
+.journal-filters .field input,
+.journal-filters .field select {
+  height: 31px;
+  padding: 5px 9px;
+  font-size: 13px;
+}
+
 .journal-area-filter {
   display: flex;
   flex-direction: column;

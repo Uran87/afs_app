@@ -41,25 +41,25 @@
     <rect x="278" y="170" width="2" height="812" fill="#d2dae5"/>
 
     <text x="28" y="237" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054">Статус</text>
-    <rect x="28" y="247" width="220" height="40" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
-    <text x="42" y="272" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#17202a">Все статусы</text>
-    <path d="M224 263l6 6 6-6" fill="none" stroke="#667085" stroke-width="1.8"/>
+    <rect x="28" y="247" width="220" height="30" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="42" y="267" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#17202a">Все статусы</text>
+    <path d="M224 259l6 6 6-6" fill="none" stroke="#667085" stroke-width="1.8"/>
 
     <text x="28" y="317" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054">Дата с</text>
-    <rect x="28" y="327" width="106" height="40" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
-    <text x="42" y="352" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#667085">дд.мм.гггг</text>
+    <rect x="28" y="327" width="106" height="30" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="42" y="347" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#667085">дд.мм.гггг</text>
 
     <text x="142" y="317" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054">Дата по</text>
-    <rect x="142" y="327" width="106" height="40" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
-    <text x="156" y="352" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#667085">дд.мм.гггг</text>
+    <rect x="142" y="327" width="106" height="30" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="156" y="347" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#667085">дд.мм.гггг</text>
 
     <text x="28" y="397" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054">Площадь от, га</text>
-    <rect x="28" y="407" width="106" height="40" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
-    <text x="42" y="432" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#667085">0</text>
+    <rect x="28" y="407" width="106" height="30" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="42" y="427" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#667085">0</text>
 
     <text x="142" y="397" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#344054">Площадь до, га</text>
-    <rect x="142" y="407" width="106" height="40" rx="9" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
-    <text x="156" y="432" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#667085">10000</text>
+    <rect x="142" y="407" width="106" height="30" rx="8" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
+    <text x="156" y="427" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#667085">10000</text>
 
     <rect x="28" y="468" width="18" height="18" rx="4" fill="#ffffff" stroke="#c5cfdd" stroke-width="2"/>
     <text x="56" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#344054">Только просроченные</text>
