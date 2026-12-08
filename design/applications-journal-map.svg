@@ -122,10 +122,10 @@
       <text x="1386" y="630" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#344054" text-anchor="middle">−</text>
     </g>
     <g id="base-map-switcher">
-      <rect x="1312" y="654" width="90" height="26" rx="8" fill="#ffffff" fill-opacity="0.94" stroke="#d2dae5" stroke-width="1"/>
-      <rect x="1315" y="657" width="26" height="18" rx="4" fill="#dfe9d8" stroke="#1f5eff" stroke-width="1"/>
-      <rect x="1344" y="657" width="26" height="18" rx="4" fill="#e7e2d2"/>
-      <rect x="1373" y="657" width="26" height="18" rx="4" fill="#cfdde8"/>
+      <rect x="1273" y="645" width="129" height="35" rx="8" fill="#ffffff" fill-opacity="0.94" stroke="#d2dae5" stroke-width="1"/>
+      <rect x="1276" y="649" width="39" height="27" rx="5" fill="#dfe9d8" stroke="#1f5eff" stroke-width="1"/>
+      <rect x="1318" y="649" width="39" height="27" rx="5" fill="#e7e2d2"/>
+      <rect x="1360" y="649" width="39" height="27" rx="5" fill="#cfdde8"/>
     </g>
   </g>
 
