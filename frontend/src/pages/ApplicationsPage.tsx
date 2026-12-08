@@ -222,10 +222,11 @@ export function ApplicationsPage() {
                 className="th-sort"
                 onClick={() => toggleOrdering('date')}
               >
-                Дата заявки <span className="sort-mark">{sortMark('date')}</span>
+                {compact ? 'Дата' : 'Дата заявки'}{' '}
+                <span className="sort-mark">{sortMark('date')}</span>
               </button>
             </th>
-            <th>Срок</th>
+            {!compact && <th>Срок</th>}
             <th>Площадь</th>
             <th aria-sort={ariaSort('status')}>
               <button
@@ -273,6 +274,7 @@ export function ApplicationsPage() {
                 {fmtDate(item.valid_from)} — {fmtDate(item.valid_to)}
               </td>
               <td className="nowrap">{fmtDate(item.created_at)}</td>
+              {!compact && (
               <td>
                   <div className="sla-cell">
                     <span>{fmtDate(item.sla_deadline)}</span>
@@ -295,6 +297,7 @@ export function ApplicationsPage() {
                     )}
                   </div>
                 </td>
+              )}
               <td>{Number(item.area_ha).toLocaleString('ru-RU')} га</td>
               <td>
                 <span className={`badge status-${item.status}`}>

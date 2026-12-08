@@ -88,9 +88,6 @@ export function Layout() {
       <main className="content">
         <Outlet />
       </main>
-      <div className="copyright">
-        © «Белгеодезия», Аэрофотосъёмка ГШ ВС
-      </div>
     </div>
   )
 }
