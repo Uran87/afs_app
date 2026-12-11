@@ -121,3 +121,10 @@ class ReportTests(APITestCase):
         for url in ["/api/reports/summary/", "/api/reports/applications.csv"]:
             response = self.client.get(url)
             self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
+
+class HealthCheckTests(APITestCase):
+    def test_health_endpoint_is_public(self):
+        response = self.client.get("/api/health/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data, {"status": "ok"})

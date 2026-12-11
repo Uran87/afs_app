@@ -70,11 +70,21 @@ docker compose up --build
 | Сервис | Адрес |
 |---|---|
 | Frontend | `http://localhost:8095` |
+| Backend (API) | внутри сети `backend:8000`, через прокси по пути `/api/` |
 | MinIO S3 | `http://localhost:9100` |
 | MinIO Console | `http://localhost:9101` (`minioadmin / minioadmin123`) |
 | Celery worker | внутри сети, задачи обработки материалов |
 | PostgreSQL/PostGIS | внутри сети `db:5432` |
 | Redis | внутри сети `redis:6379` |
+
+У backend настроен healthcheck: `GET /api/health/` (ответ `{"status": "ok"}`).
+Frontend и Celery worker запускаются только после того, как backend станет `healthy`:
+
+```powershell
+docker compose ps                                  # статус (healthy)
+Invoke-WebRequest http://localhost:8095/api/health/
+docker inspect --format "{{json .State.Health}}" afs_app-backend-1
+```
 
 Backend сам создаёт бакет `afs` командой `ensure_s3_bucket` и сохраняет PDF в S3
 при `USE_S3=1` (в Docker Compose включено по умолчанию). Используется `pgsty/silo` —
