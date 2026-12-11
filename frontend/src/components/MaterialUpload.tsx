@@ -6,6 +6,7 @@ import type {
   MaterialFile,
   MaterialUploadInit,
 } from '../types'
+import { randomId } from '../utils/randomId'
 
 interface UploadItem {
   key: string
@@ -94,7 +95,7 @@ export function MaterialUpload({
   }
 
   const uploadFile = async (file: File) => {
-    const key = crypto.randomUUID()
+    const key = randomId()
     const item: UploadItem = {
       key,
       name: file.name,
@@ -147,10 +148,17 @@ export function MaterialUpload({
   const handleFiles = async (files: FileList | null) => {
     if (!files?.length) return
     setError('')
-    for (const file of Array.from(files)) {
-      await uploadFile(file)
+    try {
+      for (const file of Array.from(files)) {
+        await uploadFile(file)
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Не удалось загрузить файл.',
+      )
+    } finally {
+      if (inputRef.current) inputRef.current.value = ''
     }
-    if (inputRef.current) inputRef.current.value = ''
   }
 
   const alreadySubmitted = batch.status === 'submitted'
