@@ -1521,12 +1521,15 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .overview-map-head h3 {
   margin: 0;
-  font-size: 15px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: #344054;
 }
 
 .kv {
